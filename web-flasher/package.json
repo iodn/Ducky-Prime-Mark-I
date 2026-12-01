@@ -1,0 +1,14 @@
+{
+  "name": "duckyprime-web-flasher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WebUSB firmware flasher for the USB Rubber Ducky MK I (AT32UC3B1256).",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,7 @@
+# USB Rubber Ducky MK I DFU bootloader (AT32UC3B1256, 03eb:2ff6)
+# Install:
+#   sudo cp udev/99-duckyprime-dfu.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+# Unplug and reconnect the Ducky after installing the rule.
+SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="2ff6", MODE="0660", TAG+="uaccess"

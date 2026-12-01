@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1e8">
+  <title>DuckyPrime Flasher: USB Rubber Ducky MK I</title>
+  <meta name="description" content="Flash USB Rubber Ducky MK I (AT32UC3B1256) firmware directly from Chrome or Edge over WebUSB. No drivers, no command line.">
+  <link rel="icon" type="image/svg+xml" href="assets/duck.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="DuckyPrime Flasher home">
+      <img class="brand-mark" src="assets/duck.svg" width="36" height="36" alt="">
+      <span class="brand-text"><strong>Ducky<span class="brand-prime">Prime</span></strong><span>Web flasher</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="top-status" id="top-status">
+        <span class="led" id="top-led" aria-hidden="true"></span>
+        <span id="top-status-text">No device</span>
+      </span>
+      <span class="top-divider" aria-hidden="true"></span>
+      <span class="top-meta">Rubber Ducky MK I, AT32UC3B1256</span>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div id="env-alert" class="alert alert-warn" role="alert" hidden>
+      <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg>
+      <div><strong id="env-title">WebUSB needs Chrome or Edge.</strong><p id="env-text"></p></div>
+    </div>
+
+    <div id="result" class="result" aria-labelledby="result-title" hidden>
+      <span class="result-icon" id="result-icon" aria-hidden="true"></span>
+      <div class="result-copy"><strong id="result-title"></strong><p id="result-text"></p></div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-quiet" id="result-reset" hidden>Reset device</button>
+        <button type="button" class="btn btn-quiet" id="result-dismiss" aria-label="Dismiss message">Dismiss</button>
+      </div>
+    </div>
+
+    <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="workspace">
+      <div class="column column-main">
+        <section class="panel device-panel" aria-labelledby="device-heading">
+          <header class="panel-head">
+            <h2 id="device-heading">1. Connect the Ducky</h2>
+            <span class="status-pill" id="device-pill"><span class="led" id="device-led" aria-hidden="true"></span><span id="device-pill-text">Waiting</span></span>
+          </header>
+
+          <div class="device-summary">
+            <div class="device-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M9 18h24v12H9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 21h6v6h-6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 24h3m4 0h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="device-copy">
+              <strong id="device-name">No device connected</strong>
+              <span id="device-sub">Put the Ducky in DFU mode, then connect it.</span>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="connect-btn">Connect Ducky</button>
+            <button type="button" class="btn btn-quiet" id="disconnect-btn" hidden>Disconnect</button>
+            <button type="button" class="btn btn-quiet" id="refresh-btn" hidden>Refresh status</button>
+            <button type="button" class="btn btn-quiet" id="reset-btn" hidden>Reset device</button>
+          </div>
+
+          <dl class="facts">
+            <div><dt>Device</dt><dd id="fact-usb">Not set</dd></div>
+            <div><dt>Serial</dt><dd id="fact-serial">Not set</dd></div>
+            <div><dt>Interface</dt><dd id="fact-interface">Not set</dd></div>
+            <div><dt>Bootloader</dt><dd id="fact-bootloader">Not set</dd></div>
+            <div><dt>Family / product</dt><dd id="fact-family">Not set</dd></div>
+            <div><dt>DFU state</dt><dd id="fact-state">Not set</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel firmware-panel" aria-labelledby="firmware-heading">
+          <header class="panel-head">
+            <h2 id="firmware-heading">2. Choose firmware</h2>
+            <span class="format-pill" id="format-pill">.hex / .bin</span>
+          </header>
+
+          <button type="button" class="drop-zone" id="drop-zone" aria-describedby="drop-help">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 21V6m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20v4.5A1.5 1.5 0 0 0 7.5 26h17a1.5 1.5 0 0 0 1.5-1.5V20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="drop-title">Drop firmware here</span>
+            <span class="drop-sub">or <span class="link">browse files</span></span>
+            <span class="drop-help" id="drop-help">Intel HEX or raw binary</span>
+          </button>
+          <input type="file" id="file-input" accept=".hex,.ihex,.bin,.img,.fw" hidden>
+
+          <div class="file-card" id="file-card" hidden>
+            <div class="file-top">
+              <div class="file-badge" id="file-badge">Hex</div>
+              <div class="file-title"><strong id="file-name">firmware.hex</strong><span id="file-meta"></span></div>
+              <button type="button" class="icon-btn" id="remove-file-btn" aria-label="Remove firmware file">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <dl class="file-facts">
+              <div class="fact-wide"><dt>SHA-256</dt><dd><code id="file-hash"></code><button type="button" class="mini-btn" id="copy-hash-btn">Copy</button></dd></div>
+              <div><dt>Flash range</dt><dd id="file-range">Not loaded</dd></div>
+              <div><dt>Data / program</dt><dd id="file-size">Not loaded</dd></div>
+              <div><dt>Records</dt><dd id="file-records">Not loaded</dd></div>
+              <div><dt>Bootloader bytes</dt><dd id="file-ignored">Not loaded</dd></div>
+              <div><dt>Start vector</dt><dd id="file-start">Not loaded</dd></div>
+            </dl>
+            <div class="warnings" id="file-warnings" hidden></div>
+            <div class="bin-base" id="bin-base-row" hidden>
+              <label for="bin-base">Binary load address</label>
+              <input id="bin-base" type="text" value="0x80002000" spellcheck="false" autocomplete="off">
+              <p class="hint">Use the AVR32 address (<code>0x80002000</code>) or flash offset (<code>0x2000</code>).</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="column column-side" aria-label="Flash controls and operation log">
+        <section class="panel flash-panel" aria-labelledby="flash-heading">
+          <header class="panel-head">
+            <h2 id="flash-heading">Flash and verify</h2>
+            <label class="switch" for="verify-toggle">
+              <input type="checkbox" id="verify-toggle" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Verify</span>
+            </label>
+          </header>
+
+          <div class="safety-strip">
+            <p>Application flash only. The 8 KiB bootloader is never written.</p>
+          </div>
+
+          <button type="button" class="btn btn-flash" id="flash-btn" disabled>
+            <span class="btn-flash-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z" fill="currentColor"/></svg>
+            </span>
+            <span id="flash-btn-label">Flash and verify</span>
+          </button>
+          <p class="hint" id="flash-hint">Connect a Ducky and choose a firmware file to continue.</p>
+
+          <div class="progress" id="progress" tabindex="-1" hidden>
+            <div class="progress-head"><span id="progress-stage">Preparing</span><span id="progress-percent">0%</span></div>
+            <div class="bar" id="progress-bar" role="progressbar" aria-labelledby="progress-stage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+            <div class="progress-meta"><span id="progress-bytes">Waiting</span><span id="progress-time">0.0 s</span></div>
+            <p class="warn-line" id="progress-warning" hidden>Do not unplug the Ducky while flashing.</p>
+          </div>
+        </section>
+
+        <section class="panel console-panel" aria-labelledby="log-heading">
+          <header class="panel-head">
+            <h2 id="log-heading">Operation log</h2>
+            <div class="console-actions">
+              <label class="check"><input type="checkbox" id="verbose-toggle"><span>Verbose</span></label>
+              <button type="button" class="mini-btn" id="clear-log-btn">Clear</button>
+            </div>
+          </header>
+          <ol class="log" id="log" aria-label="Operation log"></ol>
+          <p class="console-empty" id="log-empty">Waiting for a device.</p>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <div class="dialog-body">
+      <h2 id="confirm-title">Flash this image?</h2>
+      <p class="dialog-lede" id="confirm-lede">The application flash will be erased, written, and read back for verification. The protected bootloader is never touched.</p>
+      <p class="dialog-warn" id="confirm-warning" hidden></p>
+      <dl class="confirm-facts">
+        <div><dt>Device</dt><dd id="confirm-device">Not selected</dd></div>
+        <div><dt>Firmware</dt><dd id="confirm-file">Not selected</dd></div>
+        <div><dt>Flash range</dt><dd id="confirm-range">Not selected</dd></div>
+        <div><dt>SHA-256</dt><dd><code id="confirm-hash">Not available</code></dd></div>
+      </dl>
+      <label class="confirm-check" for="confirm-check">
+        <input type="checkbox" id="confirm-check">
+        <span>I understand this erases the Ducky’s application flash.</span>
+      </label>
+      <p class="dialog-warn">Do not unplug the Ducky until the flasher says it is done.</p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" id="confirm-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="confirm-flash" disabled>Erase, flash and verify</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">DuckyPrime Flasher needs JavaScript and WebUSB. Enable JavaScript, then open this page in Chrome or Edge.</div>
+  </noscript>
+
+  <script type="module" src="src/app.js?v=20261201.2"></script>
+  <script>
+    // ES modules are blocked under file://, so show the setup hint even if
+    // app.js never starts. This is a classic script on purpose.
+    if (location.protocol === 'file:') {
+      var banner = document.getElementById('env-alert');
+      var title = document.getElementById('env-title');
+      var text = document.getElementById('env-text');
+      var connect = document.getElementById('connect-btn');
+      if (banner && title && text) {
+        title.textContent = 'Serve this folder over localhost or HTTPS.';
+        text.textContent = 'WebUSB requires a secure context, and Chrome blocks ES modules under file://. Run "python3 -m http.server 8000" inside web-flasher, then open http://localhost:8000.';
+        banner.hidden = false;
+      }
+      if (connect) connect.disabled = true;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Publish only the firmware source, its build recipe, and repository metadata.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/duckyprime-banner.png
+!/firmware/
+!/firmware/Makefile
+!/firmware/app/
+!/firmware/app/**/
+!/firmware/config/
+!/firmware/config/**/
+!/firmware/core/
+!/firmware/core/**/
+!/firmware/platform/
+!/firmware/platform/**/
+!/firmware/**/*.c
+!/firmware/**/*.h
+!/firmware/**/*.S
+!/firmware/**/*.lds
+
+# Keep local development material and generated output out of Git.
+**/build/
+**/build-*/
+**/docs/
+**/releases/
+**/test/
+**/tests/
+**/tools/
+test_*.c
+test_*.h
+*_test.c
+*_test.h
+
+# Vendor files outside the firmware build.
+/firmware/platform/avr32-asf/asf/avr32/drivers/pm/pm.c
+/firmware/platform/avr32-asf/asf/avr32/drivers/pm/pm_conf_clocks.c
+/firmware/platform/avr32-asf/asf/avr32/drivers/pm/power_clocks_lib.c
+/firmware/platform/avr32-asf/asf/avr32/drivers/usart/usart.c
+/firmware/platform/avr32-asf/asf/avr32/utils/debug/print_funcs.c
+/firmware/platform/avr32-asf/asf/avr32/utils/linker_scripts/at32uc3b/0256/gcc/link_uc3b0256.lds
+/firmware/platform/avr32-asf/asf/avr32/utils/startup/trampoline_uc3.S
+/firmware/platform/avr32-asf/asf/common/services/usb/class/hid/device/kbd/udi_hid_kbd_desc.c
+
+# DuckyPrime WebUSB flasher (static site)
+!/web-flasher/
+!/web-flasher/**
+# Local preview and browser-debug artifacts
+/web-flasher/.chrome-profile/
+/web-flasher/*.png
