@@ -24,7 +24,6 @@ The original 2012 USB Rubber Ducky MK I uses the AT32UC3B1256 and the new 2022 U
 | On-chip flash | 256 KiB | 512 KiB |
 | On-chip SRAM | 32 KiB | 96 KiB |
 | USB device interface | Full-speed USB 2.0 | Full-speed USB 2.0 |
-| Package options | 48-pin TQFP or QFN | 48-pin TQFP or QFN |
 
 The AT32UC3B1512 provides twice the flash and three times the SRAM while sharing the CPU architecture and USB device interface. DuckyPrime fits the runtime into the original board and runs it at 48 MHz by default. [Atmel UC3B datasheet, sections 3 and 7](https&#58;//ww1.microchip.com/downloads/en/DeviceDoc/doc32059.pdf)
 
