@@ -193,11 +193,26 @@
     </div>
   </dialog>
 
+  <dialog id="success-dialog" class="dialog" aria-labelledby="success-title">
+    <div class="dialog-body">
+      <a class="payloadstudio-link" href="https://payloadstudio.hak5.org/community/" target="_blank" rel="noopener noreferrer" aria-label="Open Hak5 PayloadStudio">
+        <img class="payloadstudio-logo" src="assets/payloadstudio.svg" alt="Hak5 PayloadStudio" width="2000" height="300">
+      </a>
+      <h2 id="success-title">DuckyPrime is ready.</h2>
+      <p class="dialog-lede">Your USB Rubber Ducky MK I is now compatible with DuckyScript 1.0.</p>
+      <p class="dialog-lede">Build your next payload with the official Hak5 PayloadStudio.</p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" id="success-close">Done</button>
+      <a class="btn btn-primary" href="https://payloadstudio.hak5.org/community/" target="_blank" rel="noopener noreferrer">Open PayloadStudio</a>
+    </div>
+  </dialog>
+
   <noscript>
     <div class="noscript">DuckyPrime Flasher needs JavaScript and WebUSB. Enable JavaScript, then open this page in Chrome or Edge.</div>
   </noscript>
 
-  <script type="module" src="src/app.js?v=20261201.2"></script>
+  <script type="module" src="src/app.js?v=20261201.3"></script>
   <script>
     // ES modules are blocked under file://, so show the setup hint even if
     // app.js never starts. This is a classic script on purpose.

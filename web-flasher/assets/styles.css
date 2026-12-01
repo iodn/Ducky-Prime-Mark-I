@@ -21,6 +21,7 @@
   --accent-ink: #07120a;
   --accent-brand: #7cf78d;
   --accent-brand-strong: #a2ffb1;
+  --brand-prime: #80f890;
   --green: #7cf78d;
   --green-soft: rgba(124, 247, 141, 0.12);
   --red: #ff8a80;
@@ -275,7 +276,7 @@ strong {
 }
 
 .brand-prime {
-  color: #80f890;
+  color: var(--brand-prime);
 }
 
 @media (prefers-color-scheme: light) {
@@ -1218,6 +1219,25 @@ strong {
 
 .dialog-body {
   padding: var(--space-6);
+}
+
+.payloadstudio-link {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: var(--space-4);
+  color: inherit;
+}
+
+.payloadstudio-logo {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .payloadstudio-logo {
+    filter: invert(1);
+  }
 }
 
 .dialog h2 {

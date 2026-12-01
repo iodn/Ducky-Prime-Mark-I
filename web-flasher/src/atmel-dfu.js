@@ -16,7 +16,7 @@
  * 16-bit block number, exactly as dfu-programmer does.
  */
 
-import { FLASH_START, FLASH_END, formatHex } from './hex.js?v=20261201.2';
+import { FLASH_START, FLASH_END, formatHex } from './hex.js?v=20261201.3';
 
 export const USB_VID = 0x03eb;
 export const USB_PID = 0x2ff6;

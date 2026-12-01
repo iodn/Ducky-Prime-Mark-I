@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { findDfuInterface, openDucky, WebUsbDfuTransport } from '../src/usb.js';
-import { AtmelDfu, DfuStallError } from '../src/atmel-dfu.js?v=20261201.2';
+import { AtmelDfu, DfuStallError } from '../src/atmel-dfu.js?v=20261201.3';
 
 function statusView(state = 2, status = 0) {
   const view = new DataView(new ArrayBuffer(6));

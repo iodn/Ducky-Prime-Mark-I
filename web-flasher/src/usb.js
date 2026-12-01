@@ -12,7 +12,7 @@ import {
   DFU_REQUEST,
   USB_PID,
   USB_VID,
-} from './atmel-dfu.js?v=20261201.2';
+} from './atmel-dfu.js?v=20261201.3';
 
 export const DFU_DEVICE_FILTER = Object.freeze({ vendorId: USB_VID, productId: USB_PID });
 const USB_CLASS_APP_SPECIFIC = 0xfe;

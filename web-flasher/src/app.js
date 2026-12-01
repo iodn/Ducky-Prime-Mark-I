@@ -4,21 +4,21 @@ import {
   formatAddress,
   formatBytes,
   parseFirmware,
-} from './hex.js?v=20261201.2';
+} from './hex.js?v=20261201.3';
 import {
   AtmelDfu,
   DFU_STATE,
   DFU_STATUS,
   stateName,
   statusName,
-} from './atmel-dfu.js?v=20261201.2';
+} from './atmel-dfu.js?v=20261201.3';
 import {
   getAuthorizedDuckies,
   isSecureContextForUsb,
   isWebUsbAvailable,
   openDucky,
   requestDuckyDevice,
-} from './usb.js?v=20261201.2';
+} from './usb.js?v=20261201.3';
 
 const $ = (id) => document.getElementById(id);
 
@@ -101,6 +101,8 @@ const els = {
   confirmCheck: $('confirm-check'),
   confirmCancel: $('confirm-cancel'),
   confirmFlash: $('confirm-flash'),
+  successDialog: $('success-dialog'),
+  successClose: $('success-close'),
 };
 
 const state = {
@@ -685,7 +687,7 @@ function onUsbDisconnect(event) {
   state.connected = false;
   renderDevice();
   updateControls();
-  els.connectBtn.focus();
+  if (!els.successDialog?.open) els.connectBtn.focus();
 }
 
 function renderFirmwareError(message) {
@@ -1086,6 +1088,10 @@ function startFlash() {
           ? 'The Ducky should reboot as a USB keyboard. If it stays in DFU mode, unplug it and plug it back in.'
           : 'Verification was disabled. Unplug and replug the Ducky to start the new firmware.',
       );
+      if (els.successDialog && !els.successDialog.open) {
+        els.successDialog.showModal();
+        els.successClose.focus();
+      }
     } catch (error) {
       els.progressWarning.hidden = true;
       els.progressStage.textContent = state.stage === 'start' ? 'Start not confirmed' : 'Stopped';
@@ -1115,7 +1121,7 @@ function startFlash() {
       state.flashing = false;
       stopTimer();
       setBusy(false);
-      if (!state.connected) els.connectBtn.focus();
+      if (!state.connected && !els.successDialog?.open) els.connectBtn.focus();
     }
   })();
 }
@@ -1224,6 +1230,10 @@ function wireEvents() {
   });
   els.confirmDialog.addEventListener('cancel', (event) => {
     if (state.flashing) event.preventDefault();
+  });
+  els.successClose.addEventListener('click', () => {
+    els.successDialog.close();
+    if (!state.connected) els.connectBtn.focus();
   });
 
   els.verboseToggle.addEventListener('change', () => {
