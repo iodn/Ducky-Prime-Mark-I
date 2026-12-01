@@ -105,6 +105,6 @@ The original DuckyPrime code is covered by GPLv3. Bundled Atmel code retains the
 
 ### More from KaijinLab
 
-If you enjoy using DuckyPrime firmware, you might also like TapDucky. It's an open source Android app that turns any rooted Android device into the USB Rubber Ducky (also compatible with DuckyScript 3.0). [Explore TapDucky on GitHub](https&#58;//github.com/iodn/tap-ducky)
+If you enjoy using DuckyPrime firmware then you might also like [TapDucky](https://github.com/iodn/tap-ducky). It's an open source Android app that turns any rooted Android device into the USB Rubber Ducky (also compatible with DuckyScript 3.0).
 
-![TapDucky banner](https&#58;//raw.githubusercontent.com/iodn/tap-ducky/master/fastlane/metadata/android/en-US/images/featureGraphic.png)
+[![TapDucky banner](https://raw.githubusercontent.com/iodn/tap-ducky/master/fastlane/metadata/android/en-US/images/featureGraphic.png)](https://github.com/iodn/tap-ducky)
